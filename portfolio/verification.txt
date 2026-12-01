@@ -1,0 +1,56 @@
+$ python portfolio/coldroom_acceptance.py
+{
+  "device": "coldroom-01",
+  "telemetry": [
+    {
+      "ts": 0,
+      "values": {
+        "temperature": 9
+      }
+    },
+    {
+      "ts": 30000,
+      "values": {
+        "temperature": 7
+      }
+    },
+    {
+      "ts": 60000,
+      "values": {
+        "temperature": 10
+      }
+    },
+    {
+      "ts": 120000,
+      "values": {
+        "temperature": 9
+      }
+    },
+    {
+      "ts": 180000,
+      "values": {
+        "temperature": 9
+      }
+    },
+    {
+      "ts": 210000,
+      "values": {
+        "temperature": 6
+      }
+    }
+  ],
+  "events": [
+    [
+      "high_temperature",
+      180000
+    ],
+    [
+      "normal_temperature",
+      210000
+    ],
+    [
+      "offline",
+      390000
+    ]
+  ]
+}
