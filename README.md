@@ -2,22 +2,21 @@
 
 用于向冷库运维人员演示监测方案。输入带时间戳的温度记录，分别重建持续超温、恢复正常和设备离线事件，让客户用同一段数据核对告警何时产生和解除。
 
-**[查看核心源码 · `coldroom_acceptance.py`](coldroom_acceptance.py)**
+## 系统源码
 
-## 快速运行
+系统采用 [thingsboard](https://github.com/thingsboard/thingsboard/tree/490482cdd140267b265c765c182aa0ef200b11bc) 的源码快照，点击下列目录或文件即可查看实现。
 
-在本仓库根目录运行。环境要求：Python 3.11 或更高版本。
+- [设备协议接入](transport)
+- [告警规则引擎](rule-engine)
+- [运维控制台](ui-ngx)
 
-```sh
-python coldroom_acceptance.py
-```
+[原工程构建与运行说明](README.upstream.md)
 
-## 验证范围
+## 本仓库扩展
 
-离线回放 6 次模拟采样，首次升温在 30 秒内回落，未触发告警。第二次从第 60 秒持续超温，第 180 秒报警，210 秒恢复，390 秒记录离线。
+**[查看核心源码 · `coldroom_acceptance.py`](project-extensions/cold-chain-alert-response/coldroom_acceptance.py)**
 
-[输入格式、接口说明与更多用法](IMPLEMENTATION.md)
+[扩展说明、输入样例及运行步骤](project-extensions/cold-chain-alert-response/README.md)。运行其中命令前，将当前目录切换到 `project-extensions/cold-chain-alert-response`。
 
-## 接口与来源
+原工程的 GitHub Actions 配置保存在 `.github/upstream-workflows/`，可在本地查阅。
 
-接口或数据格式参考 thingsboard。[来源与对应版本](UPSTREAM.md)
