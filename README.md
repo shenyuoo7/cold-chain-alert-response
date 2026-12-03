@@ -1,20 +1,24 @@
-# 冷链库房温度与离线告警回放系统
+# 冷库持续超温与设备离线告警
 
-用于向冷库运维人员演示监测方案。输入带时间戳的温度记录，分别重建持续超温、恢复正常和设备离线事件，让客户用同一段数据核对告警何时产生和解除。
+冷库开门会导致温度短暂升高，采集器掉线则可能让最后一个正常读数长时间停在屏幕上。ThingsBoard 平台负责设备遥测接入、规则处理和告警展示。本项目把单库试点的两类判定写成离线回放，输入带毫秒时间戳的温度采样及观察结束时刻，输出设备、采样原文与告警时间线，供值班人员逐项核对现场规则。
 
-## 回放冷库超温及离线告警
+## 六个采样点的告警时间线
 
-运行环境为 Python 3.11 或更高版本。
+`coldroom-01` 的模拟探头在第 0、30、60、120、180、210 秒依次上报 9、7、10、9、9、6 ℃，观察到第 400 秒。程序按时间排序，以**严格高于 8 ℃** 为超温，从该段首个超温样点开始计时，采样时确认已持续 120 秒才报警。
+
+| 时刻 | 观察结果 | 输出事件 |
+| --- | --- | --- |
+| 30 秒 | 首次升温已回落，持续时间不足 | 无 |
+| 180 秒 | 从第 60 秒起持续超温满 120 秒 | `high_temperature` |
+| 210 秒 | 降到 6 ℃，解除温度告警 | `normal_temperature` |
+| 390 秒 | 最后一次采样之后满 180 秒无上报 | `offline` |
+
+相邻样点若间隔达到离线时限，程序还会在超时点记录离线、在下一样点记录恢复在线，并重新计算连续超温时间。这样可以单独复核温度异常和数据中断。
+
+## 运行试点验收样例
+
+在仓库根目录使用 Python 3.11 或更高版本运行。脚本以毫秒输出三条事件并检查各自的时间戳，整个演示使用内置采样。
 
 ```sh
-cd project-extensions/cold-chain-alert-response
-python coldroom_acceptance.py
+python project-extensions/cold-chain-alert-response/coldroom_acceptance.py
 ```
-
-离线回放 6 次模拟采样，首次升温在 30 秒内回落，未触发告警。第二次从第 60 秒持续超温，第 180 秒报警，210 秒恢复，390 秒记录离线。
-
-## 实现与文档
-
-- [查看核心源码 · coldroom_acceptance.py](project-extensions/cold-chain-alert-response/coldroom_acceptance.py)
-- [设备协议接入](transport) · [告警规则引擎](rule-engine) · [运维控制台](ui-ngx)
-- [接口、输入格式与示例](project-extensions/cold-chain-alert-response/IMPLEMENTATION.md) · [ThingsBoard 工程文档](README.upstream.md)
