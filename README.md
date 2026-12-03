@@ -17,8 +17,4 @@ python coldroom_acceptance.py
 
 - [查看核心源码 · coldroom_acceptance.py](project-extensions/cold-chain-alert-response/coldroom_acceptance.py)
 - [设备协议接入](transport) · [告警规则引擎](rule-engine) · [运维控制台](ui-ngx)
-- [接口、输入格式与示例](project-extensions/cold-chain-alert-response/IMPLEMENTATION.md)
-
-## 开源组件与许可
-
-ThingsBoard 提供设备遥测和规则引擎。 [ThingsBoard 固定版本](https://github.com/thingsboard/thingsboard/tree/490482cdd140267b265c765c182aa0ef200b11bc) · [构建文档](README.upstream.md) · [许可说明](LICENSE)
+- [接口、输入格式与示例](project-extensions/cold-chain-alert-response/IMPLEMENTATION.md) · [ThingsBoard 工程文档](README.upstream.md)
